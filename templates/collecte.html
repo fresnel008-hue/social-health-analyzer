@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collecte - Social Health Analyzer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #667eea; margin-bottom: 30px; }
+        .section { margin-bottom: 25px; }
+        .section h3 {
+            color: #444;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #667eea;
+        }
+        label { display: block; margin-bottom: 5px; color: #555; font-size: 14px; }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .radio-group { display: flex; gap: 15px; margin-bottom: 15px; }
+        .radio-group label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { opacity: 0.9; }
+        .back { text-align: center; margin-top: 15px; }
+        .back a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📋 Collecte de données quotidienne</h2>
+
+        <form method="POST">
+
+            <!-- UTILISATION -->
+            <div class="section">
+                <h3>📱 Utilisation des réseaux sociaux</h3>
+
+                <label>Plateforme principale utilisée aujourd'hui</label>
+                <select name="plateforme">
+                    <option value="Facebook">Facebook</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Twitter/X">Twitter/X</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                </select>
+
+                <label>Temps d'utilisation (heures)</label>
+                <input type="number" name="temps_utilisation" min="0" max="24" step="0.5" placeholder="Ex: 2.5">
+
+                <label>Fréquence de publication</label>
+                <select name="frequence_publication">
+                    <option value="jamais">Jamais</option>
+                    <option value="rarement">Rarement</option>
+                    <option value="souvent">Souvent</option>
+                    <option value="tres_souvent">Très souvent</option>
+                </select>
+
+                <label>Heure principale d'utilisation</label>
+                <select name="heure_utilisation">
+                    <option value="matin">Matin</option>
+                    <option value="apres_midi">Après-midi</option>
+                    <option value="soir">Soir</option>
+                    <option value="nuit">Nuit</option>
+                </select>
+            </div>
+
+            <!-- PSYCHOLOGIQUE -->
+            <div class="section">
+                <h3>🧠 Impact psychologique</h3>
+
+                <label>Humeur générale aujourd'hui</label>
+                <select name="humeur">
+                    <option value="tres_bien">Très bien 😄</option>
+                    <option value="bien">Bien 🙂</option>
+                    <option value="neutre">Neutre 😐</option>
+                    <option value="stresse">Stressé 😰</option>
+                    <option value="deprime">Déprimé 😢</option>
+                </select>
+
+                <label>Niveau de stress (1 = faible, 5 = très élevé)</label>
+                <input type="number" name="niveau_stress" min="1" max="5" placeholder="1 à 5">
+
+                <label>Niveau d'anxiété (1 = faible, 5 = très élevé)</label>
+                <input type="number" name="niveau_anxiete" min="1" max="5" placeholder="1 à 5">
+
+                <label>Qualité du sommeil (1 = mauvaise, 5 = excellente)</label>
+                <input type="number" name="qualite_sommeil" min="1" max="5" placeholder="1 à 5">
+
+                <label>Te sens-tu seul(e) ?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="sentiment_solitude" value="oui"> Oui</label>
+                    <label><input type="radio" name="sentiment_solitude" value="non" checked> Non</label>
+                </div>
+
+                <label>Te compares-tu aux autres en ligne ?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="comparaison_sociale" value="oui"> Oui</label>
+                    <label><input type="radio" name="comparaison_sociale" value="non" checked> Non</label>
+                </div>
+            </div>
+
+            <!-- HABITUDES -->
+            <div class="section">
+                <h3>😴 Habitudes de vie</h3>
+
+                <label>Heures de sommeil cette nuit</label>
+                <input type="number" name="heures_sommeil" min="0" max="24" step="0.5" placeholder="Ex: 7">
+
+                <label>As-tu fait de l'activité physique aujourd'hui ?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="activite_physique" value="oui"> Oui</label>
+                    <label><input type="radio" name="activite_physique" value="non" checked> Non</label>
+                </div>
+
+                <label>As-tu utilisé les réseaux sociaux avant de dormir ?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="utilisation_avant_dormir" value="oui"> Oui</label>
+                    <label><input type="radio" name="utilisation_avant_dormir" value="non" checked> Non</label>
+                </div>
+            </div>
+
+            <button type="submit">✅ Soumettre mes données</button>
+        </form>
+
+        <div class="back">
+            <a href="/dashboard">← Retour au dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
